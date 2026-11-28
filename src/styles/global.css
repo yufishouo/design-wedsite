@@ -42,7 +42,6 @@ html {
 
 body {
   font-family: var(--font-body);
-  background-color: var(--color-primary-bg);
   color: var(--color-primary-text);
   line-height: 1.6;
   overflow-x: hidden;
@@ -50,6 +49,41 @@ body {
   letter-spacing: 0.02em;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+
+  background-color: var(--color-primary-bg);
+  /* Makes body its own stacking context so the z-index:-1 backdrop
+     layer below paints ON TOP of this background colour instead of
+     being buried underneath it. */
+  isolation: isolate;
+}
+
+/* ── Backdrop: light, not material ──────────────────────────────
+   A flat fill reads as inert across large empty areas, but any
+   *pattern* locked to the viewport reads as dirt while you scroll.
+   So the depth here comes purely from lighting: a warm ceiling wash
+   from above and a soft vignette pulling the corners back. Smooth
+   gradients carry no texture to track, so keeping them viewport-
+   locked is safe — the room stays lit, the page moves through it.
+
+   This is a real position:fixed layer rather than
+   background-attachment:fixed, because iOS Safari silently degrades
+   that to `scroll`, which would stretch the wash over the full
+   document height instead of the screen. z-index:-1 keeps it behind
+   every piece of content, so it never tints the photography. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(125% 80% at 50% -6%,
+      rgba(255, 246, 232, 0.055) 0%,
+      rgba(255, 246, 232, 0.016) 45%,
+      rgba(255, 246, 232, 0) 72%),
+    radial-gradient(115% 95% at 50% 45%,
+      rgba(0, 0, 0, 0) 52%,
+      rgba(0, 0, 0, 0.17) 100%);
 }
 
 /* Page transitions — fade the CONTENT only, never the body itself.
@@ -195,9 +229,17 @@ img {
   padding-bottom: 120px;
 }
 
+/* A lifted panel, not a block. The old flat fill cut a hard seam
+   across the page; this fades in and out so the section reads as a
+   change of light rather than a pasted rectangle. */
 .section-dark {
-  background-color: var(--color-secondary-bg);
   color: var(--color-primary-text);
+  background-image: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.032) 16%,
+    rgba(255, 255, 255, 0.032) 84%,
+    rgba(255, 255, 255, 0) 100%);
 }
 
 .text-center {
@@ -267,10 +309,11 @@ img {
 }
 
 /* Marquee Section */
+/* Transparent, not filled — an opaque block here would punch a flat
+   rectangle through the lighting layer. */
 .marquee-section {
   overflow: hidden;
   padding: 80px 0;
-  background-color: var(--color-primary-bg);
   white-space: nowrap;
 }
 
