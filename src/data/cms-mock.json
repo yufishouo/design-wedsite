@@ -1,7 +1,7 @@
 [
   {
     "id": 1,
-    "title": "大河戀・暖居",
+    "title": "大河戀・圍坐",
     "category": "現代親子宅",
     "size": "residential",
     "sizeLabel": "桃園",
@@ -43,7 +43,7 @@
   },
   {
     "id": 2,
-    "title": "白金花園・墨韻",
+    "title": "白金花園・墨金",
     "category": "現代奢華宅",
     "size": "residential",
     "sizeLabel": "桃園",
@@ -81,7 +81,7 @@
   },
   {
     "id": 3,
-    "title": "白金花園・晴朗",
+    "title": "白金花園・借景",
     "category": "現代景觀宅",
     "size": "proposal",
     "sizeLabel": "3D 設計提案",
@@ -123,7 +123,7 @@
   },
   {
     "id": 4,
-    "title": "天闊・和光",
+    "title": "天闊・和鳴",
     "category": "現代木質宅",
     "size": "proposal",
     "sizeLabel": "3D 設計提案",
@@ -157,7 +157,7 @@
   },
   {
     "id": 9,
-    "title": "上河・澄光",
+    "title": "上河・留白",
     "category": "現代簡約宅",
     "size": "proposal",
     "sizeLabel": "3D 設計提案",
@@ -217,7 +217,7 @@
   },
   {
     "id": 10,
-    "title": "天闊・映境",
+    "title": "天闊・納景",
     "category": "景觀採光宅",
     "size": "proposal",
     "sizeLabel": "3D 設計提案",
@@ -251,7 +251,7 @@
   },
   {
     "id": 6,
-    "title": "沐樂・慢日",
+    "title": "沐樂・藏珍",
     "category": "當代生活宅",
     "size": "proposal",
     "sizeLabel": "3D 設計提案",
@@ -281,7 +281,7 @@
   },
   {
     "id": 11,
-    "title": "天闊・書香",
+    "title": "天闊・書牆",
     "category": "溫馨木質宅",
     "size": "proposal",
     "sizeLabel": "3D 設計提案",
@@ -315,7 +315,7 @@
   },
   {
     "id": 7,
-    "title": "歡喜城・童心",
+    "title": "歡喜城・疊室",
     "category": "學齡家庭宅",
     "size": "proposal",
     "sizeLabel": "3D 設計提案",
@@ -345,7 +345,7 @@
   },
   {
     "id": 12,
-    "title": "天闊・暖韻",
+    "title": "天闊・木石",
     "category": "現代質感宅",
     "size": "proposal",
     "sizeLabel": "3D 設計提案",
@@ -371,7 +371,7 @@
   },
   {
     "id": 8,
-    "title": "京澄泰然・澄澈",
+    "title": "京澄泰然・弧白",
     "category": "現代優雅宅",
     "size": "proposal",
     "sizeLabel": "3D 設計提案",
