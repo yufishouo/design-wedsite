@@ -75,8 +75,13 @@
 .site-header.is-scrolled {
   height: 64px;
   background-color: rgba(50, 50, 53, 0.85);
-  backdrop-filter: blur(20px);
+  /* Prefix FIRST, standard LAST. The CSS minifier treats these as the
+     same property and keeps only the last declaration — with the order
+     reversed it shipped -webkit-backdrop-filter alone, which Chrome,
+     Edge and Firefox do not support at all, so the header had no blur
+     anywhere except Safari and page text read straight through it. */
   -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
   box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
