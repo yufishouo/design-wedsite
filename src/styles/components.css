@@ -165,21 +165,31 @@
   width: 100%;
 }
 
+/* Home lives on the logo at desktop width; inside the menu the logo is
+   covered by the overlay, so the item is shown only there. */
+.nav-home { display: none; }
+
 /* Mobile Menu Toggle */
+/* The icon stays 30x20, but the BUTTON is 44x44 — the smallest target a
+   thumb hits reliably. It was 30x20, which is well under every platform
+   guideline for the one control that opens navigation on a phone. */
 .menu-toggle {
   display: none;
   background: none;
   border: none;
   cursor: pointer;
-  width: 30px;
-  height: 20px;
+  width: 44px;
+  height: 44px;
+  /* pull the enlarged hit area back so the bars stay optically aligned */
+  margin-right: -7px;
   position: relative;
   z-index: 1001;
 }
 
 .menu-toggle span {
   display: block;
-  width: 100%;
+  width: 30px;
+  left: 7px;
   height: 2px;
   background-color: var(--color-white);
   position: absolute;
@@ -193,9 +203,9 @@
   background-color: var(--color-primary-text);
 }
 
-.menu-toggle span:nth-child(1) { top: 0; }
-.menu-toggle span:nth-child(2) { top: 9px; }
-.menu-toggle span:nth-child(3) { top: 18px; }
+.menu-toggle span:nth-child(1) { top: 12px; }
+.menu-toggle span:nth-child(2) { top: 21px; }
+.menu-toggle span:nth-child(3) { top: 30px; }
 
 .menu-toggle.is-active span:nth-child(1) { transform: translateY(9px) rotate(45deg); }
 .menu-toggle.is-active span:nth-child(2) { opacity: 0; }
@@ -205,6 +215,7 @@
   .menu-toggle {
     display: block;
   }
+  .nav-home { display: list-item; }
   .site-nav {
     position: fixed;
     top: 0;
@@ -254,7 +265,7 @@
   margin-bottom: 4rem;
 }
 
-.footer-col h4 {
+.footer-col h2 {
   color: var(--color-white);
   font-size: 1.1rem;
   margin-bottom: 1.5rem;
@@ -272,9 +283,11 @@
   color: var(--color-accent);
 }
 
-/* Social channels awaiting real URLs — rendered as quiet text, not links */
+/* Social channels awaiting real URLs — rendered as quiet text, not links.
+   0.45 alpha measured 3.92:1 against the graphite, under the 4.5:1 AA floor
+   for text this size; 0.6 clears it while staying visibly secondary. */
 .footer-soon {
-  color: rgba(255, 255, 255, 0.45);
+  color: rgba(255, 255, 255, 0.6);
 }
 
 .footer-bottom {
@@ -379,7 +392,10 @@ textarea.form-control:focus {
 }
 
 .custom-option label {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  /* 44px minimum so the choice is comfortably tappable on a phone */
+  min-height: 44px;
   padding: 0.5rem 0;
   margin-right: 1.5rem;
   border: none;
@@ -388,7 +404,9 @@ textarea.form-control:focus {
   cursor: pointer;
   transition: all 0.3s ease;
   font-size: 0.95rem;
-  color: rgba(245, 245, 247, 0.5);
+  /* 0.5 alpha measured 4.2:1 — just under AA for an unselected but still
+     readable choice; 0.68 clears it without competing with the selected one */
+  color: rgba(245, 245, 247, 0.68);
 }
 
 .custom-option input:checked ~ label {

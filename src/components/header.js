@@ -3,13 +3,14 @@ export function initHeader() {
     <header class="site-header">
       <div class="container">
         <a href="/" class="logo">大雋工作室</a>
-        <button class="menu-toggle" aria-label="Toggle Menu">
+        <button class="menu-toggle" type="button" aria-label="開啟選單" aria-controls="site-nav">
           <span></span>
           <span></span>
           <span></span>
         </button>
-        <nav class="site-nav">
+        <nav class="site-nav" id="site-nav" aria-label="主選單">
           <ul class="nav-links">
+            <li class="nav-home"><a href="/">首頁 Home</a></li>
             <li><a href="/portfolio.html">空間故事 Portfolio</a></li>
             <li><a href="/about.html">設計哲學 About</a></li>
             <li><a href="/contact.html#process">服務流程 Process</a></li>
@@ -73,37 +74,65 @@ export function initHeader() {
   // Mobile Menu Toggle
   const toggleBtn = header.querySelector('.menu-toggle');
   const siteNav = header.querySelector('.site-nav');
-  
+
   if (toggleBtn && siteNav) {
-    toggleBtn.setAttribute('aria-expanded', 'false');
-    toggleBtn.addEventListener('click', () => {
-      toggleBtn.classList.toggle('is-active');
-      siteNav.classList.toggle('is-open');
-      toggleBtn.setAttribute('aria-expanded', String(siteNav.classList.contains('is-open')));
-      
-      // Scroll Lock
-      if (siteNav.classList.contains('is-open')) {
+    const navLinksList = [...siteNav.querySelectorAll('.nav-links a')];
+
+    const setMenu = (open) => {
+      toggleBtn.classList.toggle('is-active', open);
+      siteNav.classList.toggle('is-open', open);
+      toggleBtn.setAttribute('aria-expanded', String(open));
+      // The button is the close button too, so its name has to change with it
+      toggleBtn.setAttribute('aria-label', open ? '關閉選單' : '開啟選單');
+
+      if (open) {
         document.body.style.overflow = 'hidden';
         header.classList.add('is-scrolled'); // Force glassmorphism when open
+        // Hand focus to the first item so the menu is usable from a keyboard.
+        // The overlay transitions out of visibility:hidden, and focus() is a
+        // no-op while an element is still hidden — wait for the next frame.
+        requestAnimationFrame(() => requestAnimationFrame(() => navLinksList[0]?.focus()));
       } else {
         document.body.style.overflow = '';
-        if (window.scrollY <= 50) {
-          header.classList.remove('is-scrolled');
-        }
+        if (window.scrollY <= 50) header.classList.remove('is-scrolled');
+      }
+    };
+
+    const isOpen = () => siteNav.classList.contains('is-open');
+
+    toggleBtn.setAttribute('aria-expanded', 'false');
+    toggleBtn.addEventListener('click', () => setMenu(!isOpen()));
+
+    navLinksList.forEach(link => link.addEventListener('click', () => setMenu(false)));
+
+    // Escape closes the menu and returns focus to the button that opened it —
+    // without this a keyboard user who opens the menu has no way back out.
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && isOpen()) {
+        setMenu(false);
+        toggleBtn.focus();
       }
     });
 
-    const navLinksList = siteNav.querySelectorAll('.nav-links a');
-    navLinksList.forEach(link => {
-      link.addEventListener('click', () => {
-        toggleBtn.classList.remove('is-active');
-        siteNav.classList.remove('is-open');
-        toggleBtn.setAttribute('aria-expanded', 'false');
-        document.body.style.overflow = '';
-        if (window.scrollY <= 50) {
-          header.classList.remove('is-scrolled');
-        }
-      });
+    // Keep Tab inside the open overlay; the page behind it is still focusable
+    // otherwise, so focus silently disappears under the full-screen menu.
+    siteNav.addEventListener('keydown', (e) => {
+      if (e.key !== 'Tab' || !isOpen() || navLinksList.length === 0) return;
+      const first = navLinksList[0];
+      const last = navLinksList[navLinksList.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    });
+
+    // Returning to desktop width while the menu is open would leave the body
+    // scroll-locked with no visible menu to close.
+    window.matchMedia('(min-width: 769px)').addEventListener('change', (e) => {
+      if (e.matches && isOpen()) setMenu(false);
     });
   }
 }

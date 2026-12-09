@@ -15,7 +15,6 @@
     <link rel="preload" href="/images/daheliang/72891.jpg" as="image" fetchpriority="high" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preconnect" href="https://images.unsplash.com" />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet" />
     <link rel="canonical" href="https://design-wedsite.vercel.app/" />
     <!-- OpenGraph -->
@@ -24,6 +23,11 @@
     <meta property="og:image" content="https://design-wedsite.vercel.app/images/daheliang/72891.jpg">
     <meta property="og:url" content="https://design-wedsite.vercel.app/">
     <meta property="og:type" content="website">
+    <!-- Twitter / LINE / Slack card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="大雋室內裝潢設計工作室 | Dajun Studio">
+    <meta name="twitter:description" content="頂級室內設計與空間美學。我們專注於創造極簡、優雅且具備深度的居住體驗。">
+    <meta name="twitter:image" content="https://design-wedsite.vercel.app/images/daheliang/72891.jpg">
     <meta property="og:locale" content="zh_TW">
     <!-- Structured data for local business search results -->
     <script type="application/ld+json">
@@ -83,23 +87,37 @@
         from { transform: scale(1.08); }
         to { transform: scale(1); }
       }
+      /* Two layers, because one cannot do both jobs. The linear wash seats
+         the photograph into the page top and bottom; the radial scrim sits
+         only behind the headline, where the wall is bright and the window
+         blows out, so the type keeps a consistent ground to stand on instead
+         of changing contrast character by character. */
       .hero-overlay {
         position: absolute;
         top: 0;
         left: 0;
         width: 100%;
         height: 100%;
-        background: linear-gradient(to bottom, rgba(24, 24, 26, 0.6), rgba(24, 24, 26, 0.35) 22%, rgba(24, 24, 26, 0.45) 55%, rgba(50, 50, 53, 0.78));
+        background:
+          radial-gradient(68% 52% at 50% 46%,
+            rgba(18, 18, 20, 0.52) 0%,
+            rgba(18, 18, 20, 0.34) 48%,
+            rgba(18, 18, 20, 0) 78%),
+          linear-gradient(to bottom,
+            rgba(24, 24, 26, 0.6),
+            rgba(24, 24, 26, 0.35) 22%,
+            rgba(24, 24, 26, 0.45) 55%,
+            rgba(50, 50, 53, 0.78));
         z-index: -1;
       }
       .hero-content {
         max-width: 800px;
         padding: 0 5%;
       }
+      /* Chinese subtitle: .text-sm-cjk already sets readable tracking, so
+         this only handles rhythm — no uppercase, no extra letter-spacing. */
       .hero-subtitle {
         font-family: var(--font-body);
-        letter-spacing: 0.2em;
-        text-transform: uppercase;
         margin-bottom: 2rem;
         display: block;
       }
@@ -226,10 +244,13 @@
     <main>
       <!-- Hero Section -->
       <section class="hero fade-up">
-        <img src="/images/daheliang/72891.jpg" alt="大雋設計 - 大河戀案開放式客餐廳實景" class="hero-bg" fetchpriority="high" />
+        <img src="/images/daheliang/72891.jpg"
+             srcset="/images/daheliang/72891-800.jpg 800w, /images/daheliang/72891.jpg 1600w"
+             sizes="100vw"
+             alt="大雋設計 - 大河戀案開放式客餐廳實景" class="hero-bg" fetchpriority="high" />
         <div class="hero-overlay"></div>
         <div class="hero-content fade-up stagger-2">
-          <span class="hero-subtitle text-sm">專注中高級住宅設計</span>
+          <span class="hero-subtitle text-sm-cjk">專注中高級住宅設計</span>
           <h1 class="heading-large" style="margin-bottom: 3rem;">為生活留白，<br>為靈魂造境。</h1>
           <a href="/portfolio.html" class="btn btn-outline-light">探索空間故事</a>
         </div>
@@ -249,7 +270,10 @@
           <a href="/about.html" class="btn btn-outline" style="margin-top: 2rem;">了解我們的哲學</a>
         </div>
         <div class="split-image img-reveal fade-up">
-          <img src="/images/baijin3d/living2.jpg" alt="白金花園・借景 - 臨窗客餐廳採光設計" loading="lazy" decoding="async" />
+          <img src="/images/baijin3d/living2.jpg"
+               srcset="/images/baijin3d/living2-800.jpg 800w, /images/baijin3d/living2.jpg 1600w"
+               sizes="(max-width: 768px) 100vw, 46vw"
+               alt="白金花園・借景 - 臨窗客餐廳採光設計" loading="lazy" decoding="async" />
         </div>
       </section>
 
@@ -264,7 +288,10 @@
         <div class="masonry-grid">
           <!-- Item 1: 大河戀 -->
           <a href="/case-study.html?id=1" class="masonry-item fade-up stagger-1">
-            <img src="/images/daheliang/72889.jpg" alt="大河戀・圍坐 - 中島餐廚實景" loading="lazy" />
+            <img src="/images/daheliang/72889.jpg"
+                 srcset="/images/daheliang/72889-800.jpg 800w, /images/daheliang/72889.jpg 1600w"
+                 sizes="(max-width: 768px) 92vw, 30vw"
+                 alt="大河戀・圍坐 - 中島餐廚實景" loading="lazy" decoding="async" />
             <div class="masonry-overlay">
               <h3 class="heading-small">大河戀・圍坐</h3>
               <p class="masonry-view">View Case</p>
@@ -272,7 +299,10 @@
           </a>
           <!-- Item 2: 白金花園 -->
           <a href="/case-study.html?id=2" class="masonry-item fade-up stagger-2">
-            <img src="/images/platinum/160341_fixed.jpg" alt="白金花園・墨金 - 石紋電視牆客廳實景" loading="lazy" />
+            <img src="/images/platinum/160341_fixed.jpg"
+                 srcset="/images/platinum/160341_fixed-800.jpg 800w, /images/platinum/160341_fixed.jpg 1600w"
+                 sizes="(max-width: 768px) 92vw, 30vw"
+                 alt="白金花園・墨金 - 石紋電視牆客廳實景" loading="lazy" decoding="async" />
             <div class="masonry-overlay">
               <h3 class="heading-small">白金花園・墨金</h3>
               <p class="masonry-view">View Case</p>
@@ -280,7 +310,10 @@
           </a>
           <!-- Item 3: 天闊・和鳴 -->
           <a href="/case-study.html?id=4" class="masonry-item fade-up stagger-3">
-            <img src="/images/tiankuo/living2.jpg" alt="天闊・和鳴 - 石紋電視牆客廳 3D 渲染" loading="lazy" />
+            <img src="/images/tiankuo/living2.jpg"
+                 srcset="/images/tiankuo/living2-800.jpg 800w, /images/tiankuo/living2.jpg 1600w"
+                 sizes="(max-width: 768px) 92vw, 30vw"
+                 alt="天闊・和鳴 - 石紋電視牆客廳 3D 渲染" loading="lazy" decoding="async" />
             <div class="masonry-overlay">
               <h3 class="heading-small">天闊・和鳴</h3>
               <p class="masonry-view">View Case</p>

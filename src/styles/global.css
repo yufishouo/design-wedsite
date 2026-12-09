@@ -246,6 +246,21 @@ img {
   text-align: center;
 }
 
+/* Present to screen readers and search engines, invisible on screen. Used
+   where a section needs a heading for document structure but the design
+   already makes the grouping obvious. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 /* Typography utility classes */
 .heading-large {
   font-size: clamp(3rem, 6vw, 5.5rem);
@@ -269,10 +284,31 @@ img {
   line-height: 2.2;
 }
 
+/* Wide tracking and uppercase are a LATIN eyebrow treatment. Applied to
+   Chinese they do nothing useful and a great deal of harm: uppercase is a
+   no-op, and 0.3em prises every character apart, so a sentence like
+   「簽訂工程合約，由專業團隊嚴格把關施工品質與進度。」 reads as loose,
+   unrelated glyphs. Use .text-sm for Latin labels only. */
 .text-sm {
   font-size: 0.8rem;
   letter-spacing: 0.3em;
   text-transform: uppercase;
+}
+
+/* The CJK counterpart: same quiet size, tracking kept to the small amount
+   Chinese type can carry before the characters stop reading as words. */
+.text-sm-cjk {
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+}
+
+/* Small Chinese running text — captions, step descriptions, meta lines.
+   Normal tracking, and large enough to actually read. */
+.text-meta {
+  font-size: 0.95rem;
+  line-height: 1.9;
+  letter-spacing: 0.02em;
+  color: var(--color-muted);
 }
 
 /* Section Eyebrow Label */

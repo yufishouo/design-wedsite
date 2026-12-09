@@ -11,7 +11,6 @@
     <meta name="theme-color" content="#323235" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preconnect" href="https://images.unsplash.com" />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet" />
     <meta name="description" content="大雋室內裝潢設計工作室作品總覽。從大河戀、白金花園的完工實景，到天闊、沐樂、歡喜城等 3D 設計提案，十二個案場、十二種生活樣貌。" />
     <title>空間故事 Works | 大雋室內裝潢設計工作室</title>
@@ -22,6 +21,11 @@
     <meta property="og:image" content="https://design-wedsite.vercel.app/images/platinum/160341_fixed.jpg">
     <meta property="og:url" content="https://design-wedsite.vercel.app/portfolio.html">
     <meta property="og:type" content="website">
+    <!-- Twitter / LINE / Slack card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="空間故事 | 大雋室內裝潢設計工作室">
+    <meta name="twitter:description" content="探索我們為不同家庭打造的專屬空間故事。">
+    <meta name="twitter:image" content="https://design-wedsite.vercel.app/images/platinum/160341_fixed.jpg">
     <!-- CSS injected by main.js -->
     <style>
       /* Critical: keep canvas dark before styles load */
@@ -123,7 +127,8 @@
 
 
       <!-- CMS Collection Grid -->
-      <section class="container">
+      <section class="container" aria-labelledby="works-heading">
+        <h2 id="works-heading" class="sr-only">作品列表</h2>
         <div id="portfolio-grid" class="portfolio-grid">
           <!-- Populated by JS -->
         </div>
