@@ -110,7 +110,6 @@ function applyCaseStudySEO(project) {
     image,
     url,
     genre: project.category,
-    locationCreated: project.sizeLabel,
     creator: { '@type': 'Organization', name: BRAND, url: SITE },
   });
 }
@@ -142,7 +141,9 @@ export function initCaseStudy() {
   heroImg.removeAttribute('loading');
   document.getElementById('cs-title').innerText = project.title;
   const metaEl = document.getElementById('cs-meta');
-  if (metaEl) metaEl.innerText = `${project.category}・${project.sizeLabel}・${project.members}`;
+  // 類型・階段・細節 — detail is optional, so join only what exists rather
+  // than leaving a dangling separator.
+  if (metaEl) metaEl.innerText = [project.category, project.sizeLabel, project.members].filter(Boolean).join('・');
 
   // Keep the browser tab title in sync with the project
   document.title = `${project.title}｜${project.category} | 大雋室內裝潢設計工作室`;

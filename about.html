@@ -3,6 +3,9 @@
 
 <head>
   <meta charset="UTF-8" />
+    <script>
+      try { if (sessionStorage.getItem('dj-intro-seen')) document.documentElement.classList.add('intro-seen'); } catch (e) {}
+    </script>
   <link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -12,7 +15,7 @@
   <meta name="theme-color" content="#323235" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet" />
   <meta name="description" content="關於大雋室內裝潢設計工作室。褪去繁複，回歸純粹，我們用無懈可擊的工藝與直覺動線，為使用者打造安定的避風港。" />
   <title>設計哲學 About | 大雋室內裝潢設計工作室</title>
   <link rel="canonical" href="https://design-wedsite.vercel.app/about.html" />
@@ -31,6 +34,10 @@
   <style>
       /* Critical: keep canvas dark before styles load */
       html { background-color: #323235; color-scheme: dark; }
+      /* The intro plays once per session. On every later page the flag below
+         is set before first paint, so the curtain never appears at all —
+         hiding it from JS would still flash it for a frame. */
+      html.intro-seen #preloader { display: none; }
     .about-header {
       padding-top: 180px;
       padding-bottom: 80px;

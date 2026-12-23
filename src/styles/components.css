@@ -349,14 +349,13 @@
   transition: border-color 0.3s;
 }
 
+/* A 1px grey line turning into a 1px gold line is easy to miss, especially
+   on a phone in daylight. The shadow doubles the underline to 2px in the
+   accent colour, so where the cursor is never has to be searched for. */
 .form-control:focus {
   outline: none;
   border-bottom-color: var(--color-accent);
-}
-
-.form-control:focus {
-  border-bottom-color: var(--color-accent);
-  outline: none;
+  box-shadow: 0 1px 0 0 var(--color-accent);
 }
 .form-control::placeholder {
   color: rgba(255, 255, 255, 0.3);
@@ -370,6 +369,8 @@ textarea.form-control {
 
 textarea.form-control:focus {
   border-color: var(--color-accent);
+  /* the textarea is boxed, so it gets a full 2px ring, not an underline */
+  box-shadow: 0 0 0 1px var(--color-accent);
 }
 
 /* Custom Radio/Checkbox Buttons */
